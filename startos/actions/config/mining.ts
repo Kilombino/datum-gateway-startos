@@ -59,7 +59,12 @@ const inputSpec = InputSpec.of({
     name: "AWB verify all shares on disclosure",
     default: true,
     description: "Retain ABW proofs until key disclosure and alarm if the pool ignored a block",
-  })
+  }),
+  solo_xor_mask: Value.toggle({
+    name: "Mask solo work (anti block withholding)",
+    default: true,
+    description: "When mining solo (not on a DATUM pool), mask each job with a random XOR key that never leaves the gateway, so hashers cannot tell which share is a block and cannot withhold it. Pooled work is not affected. Leave it on unless a miner does not handle masked work.",
+  }),
 })
 
 export const miningConfig = sdk.Action.withInput(

@@ -53,6 +53,7 @@ const miningShape = z.object({
   coinbase_unique_id: optNumber,
   allow_hasher_time_rolling: optBoolean,
   abw_verify_all_shares_on_disclosure: optBoolean,
+  solo_xor_mask: optBoolean,
 })
 
 const apiShape = z.object({
