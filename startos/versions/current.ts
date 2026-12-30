@@ -1,9 +1,9 @@
 import { VersionInfo } from '@start9labs/start-sdk'
 
 export const current = VersionInfo.of({
-  version: '#kilombino:0.5.0:1',
+  version: '#kilombino:0.5.0:2',
   releaseNotes: {
-    en_US: "Adds CONVOY #63: solo work is now masked with a random XOR key that never leaves the gateway, so hashers (for example rented hashrate) cannot see which share is a block and withhold it. On by default; new option Mining Settings > Mask solo work (mining.solo_xor_mask) to turn it off. Pooled work is unchanged. Still includes #7, #4, #38 and #40 on CONVOY v0.5.0beta."
+    en_US: "Initialise libsodium explicitly on solo gateways before the first XOR key (review on CONVOY PR #63); keys were already random."
   },
   migrations: {
     up: async ({ effects }) => {},
